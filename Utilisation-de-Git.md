@@ -30,7 +30,13 @@ On le représente visuellement par un arbre.
 
 ## Command Line
 
-Plusieurs écoles s'affrontent quand à l'utilisation de git dans de bonnes conditions. Dans notre cas, nous allons nous baser les commandes `fetch` et `rebase` qui permettent de garder un certain contrôle sur l'historique et la gestion des conflits.
+Plusieurs écoles s'affrontent quand à l'utilisation de git dans de bonnes conditions.
+
+### Pull
+
+### Fetch-Rebase
+
+Dans ce cas-ci, nous allons nous baser les commandes `fetch` et `rebase` qui permettent de garder un certain controle sur l'historique et la gestion des conflits.
 
 ## SourceTree
 
