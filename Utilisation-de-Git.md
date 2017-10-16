@@ -6,9 +6,10 @@
 
 # Table of Contents
 1. [Présentation de GIT](#git)
-2. [GIT en ligne de commandes](#command-line)
-3. [Utilisation de SourceTree](#sourcetree)
-4. [Utilisation de GitKraken](#gitkraken)
+2. [Lexique](#lexique)
+3. [GIT en ligne de commandes](#command-line)
+4. [Utilisation de SourceTree](#sourcetree)
+5. [Utilisation de GitKraken](#gitkraken)
 
 
 ## GIT
@@ -17,6 +18,12 @@ Git est un logiciel de gestion de versions qui gère l'évolution du code au fil
 On le représente visuellement par un arbre.  
 > :warning:
 Cet outil nécessite des connaissances et une maîtrise afin d'éviter tout problème de conflit ou de régression du code source.
+
+## Lexique
+
+1. **Push:**
+2. **Pull:**
+3. **Fetch:**
 
 ## Command Line
 
@@ -37,7 +44,9 @@ Vous pouvez le télécharger [ici.](https://sourcetree.com)
 
 ### Utilisation
 
+![SourceTree screenshot](https://github.com/aliceb64/LiPro/blob/wiki/wiki/Resources/Git/SourceTree/PullPushFetch.png?raw=true)
 
+Ce sont les 3 boutons principaux de SourceTree !
 
 ## GitKraken
 
