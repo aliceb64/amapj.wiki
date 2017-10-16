@@ -11,7 +11,6 @@
 4. [Utilisation de SourceTree](#sourcetree)
 5. [Utilisation de GitKraken](#gitkraken)
 
-
 ## GIT
 
 Git est un logiciel de gestion de versions qui gère l'évolution du code au fil du temps.
@@ -30,13 +29,51 @@ On le représente visuellement par un arbre.
 
 ## Command Line
 
-Plusieurs écoles s'affrontent quand à l'utilisation de git dans de bonnes conditions.
+L'outil git est un outil extrêmement puissant offrant des utilisations variées. Prenons un exemple.
 
-### Pull
+### Première étape : travailler en local et mettre à jour le dépôt distant
 
-### Fetch-Rebase
+Nous commençons par cloner un dépôt distant :
 
-Dans ce cas-ci, nous allons nous baser les commandes `fetch` et `rebase` qui permettent de garder un certain controle sur l'historique et la gestion des conflits.
+> git clone _[lien du dépôt]_
+
+Maintenant nous souhaitons commencer à travailler sur une fonctionnalité. Pour ce faire, nous allons créer une branche afin de ne pas polluer les branches sur lesquelles d'autres personnes peuvent travailler :
+
+> git checkout -b _[nom de la branche]_
+
+Dans le cadre de cette fonctionnalité, nous modifions des fichiers et en ajoutons. Afin de sauvegarder ces changements, nous indiquons que nous avons ajouté des fichiers :
+
+> git add _[* ou /chemin/vers/le/fichier]_
+
+Puis nous "sauvegardons" ces changements en y ajoutant une brève description :
+
+> git commit -m "_[Description de la/des modifications.]_"
+
+:question: Mais il n'y à aucun changement(s) sur le dépôt distant, c'est normal ?
+
+Tout à fait. Afin de pouvoir visualiser les changements sur le serveur, il faut les lui envoyer. Pour ce faire, il faut utiliser la commande `push`.
+
+:warning: Avant d'envoyer les données sur le dépôt, il faut vérifier que nous sommes bien à jour avec le dépôt distant. Pour ce faire, il faut récupérer l'historique du dépôt distant avec cette commande :
+
+> git fetch -a
+
+Cette commande peut aboutir à deux résultats différents :
+* soit des changements ont eu lieu sur le dépôt ;
+* soit aucun changements n'a eu lieu.
+
+Dans le premier cas, si des changements ont eu lieu sur votre branche, remettez vous à jour à l'aide de la commande suivante (:warning: Attention aux conflits !) :
+
+> git rebase origin/_[nom de votre branche]_
+
+Sinon, vous pouvez envoyer vos changements.
+
+> git push
+
+:warning: Cette commande envoie seulement les changements que vous avez effectué sur la branche courante. (Vérifiez bien sur quelle branche vous vous trouvez avant de la lancer !)
+
+### Seconde étape : Préparer une merge request
+
+Après un travail acharné, nous considérons que notre features est parfaite. Ainsi, nous voulons la réintégrer avec le projet principal.
 
 ## SourceTree
 
@@ -63,8 +100,10 @@ Ce sont les 3 boutons principaux de SourceTree !
 
 ### Utilisation
 
+---
 # Sources
 
-* https://git-scm.com/docs/
-* http://www.journaldunet.com/web-tech/developpement/1202965-quelle-est-la-difference-entre-git-pull-et-git-fetch/
-* https://git-scm.com/book/fr/v2/Les-branches-avec-Git-Rebaser-Rebasing
+* [Git-scm.com](https://git-scm.com/docs/).
+* [Quelle est la différence entre git pull et git fetch](http://www.journaldunet.com/web-tech/developpement/1202965-quelle-est-la-difference-entre-git-pull-et-git-fetch/).
+* [Les branches avec git rebaser rebasing](https://git-scm.com/book/fr/v2/Les-branches-avec-Git-Rebaser-Rebasing).
+* [Bien utiliser git merge et git rebase](https://delicious-insights.com/fr/articles/bien-utiliser-git-merge-et-rebase/).
