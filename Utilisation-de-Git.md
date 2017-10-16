@@ -49,11 +49,11 @@ Puis nous "sauvegardons" ces changements en y ajoutant une brève description :
 
 > git commit -m "_[Description de la/des modifications.]_"
 
-:question: Mais il n'y à aucun changement(s) sur le dépôt distant, c'est normal ?
+> :question: Mais il n'y a aucun changement(s) sur le dépôt distant, c'est normal ?
 
 Tout à fait. Afin de pouvoir visualiser les changements sur le serveur, il faut les lui envoyer. Pour ce faire, il faut utiliser la commande `push`.
 
-:warning: Avant d'envoyer les données sur le dépôt, il faut vérifier que nous sommes bien à jour avec le dépôt distant. Pour ce faire, il faut récupérer l'historique du dépôt distant avec cette commande :
+> :warning: Avant d'envoyer les données sur le dépôt, il faut vérifier que nous sommes bien à jour avec le dépôt distant. Pour ce faire, il faut récupérer l'historique du dépôt distant avec cette commande :
 
 > git fetch -a
 
@@ -69,7 +69,7 @@ Sinon, vous pouvez envoyer vos changements.
 
 > git push
 
-:warning: Cette commande envoie seulement les changements que vous avez effectué sur la branche courante. (Vérifiez bien sur quelle branche vous vous trouvez avant de la lancer !)
+> :warning: Cette commande envoie seulement les changements que vous avez effectué sur la branche courante. (Vérifiez bien sur quelle branche vous vous trouvez avant de la lancer !)
 
 ### Seconde étape : Préparer une merge request
 
