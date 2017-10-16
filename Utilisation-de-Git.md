@@ -16,18 +16,21 @@
 
 Git est un logiciel de gestion de versions qui gère l'évolution du code au fil du temps.
 On le représente visuellement par un arbre.  
-> :warning:
-Cet outil nécessite des connaissances et une maîtrise afin d'éviter tout problème de conflit ou de régression du code source.
+> :warning: Cet outil nécessite des connaissances et une maîtrise afin d'éviter tout problème de conflit ou de régression du code source.
 
 ## Lexique
 
-1. **Push:**
-2. **Pull:**
-3. **Fetch:**
+1. **Push** : Pousse les données locales vers le serveur git distant.
+2. **Pull** : Récupère l'historique du serveur en mettant à jour les branches locales.
+3. **Fetch** : Récupère l'historique du serveur sans l'appliquer sur les branches locales.
+4. **Add** : Permet de rajouter des fichiers au projet.
+5. **Commit** : Après avoir fais un changement, permet de le valider sur les branches locales.
+6. **Rebase** : Récupère tous les changement d'une branches afin d'y appliquer ceux d'une autre branche.  
+7. **Merge** : Permet de fusionner des branches. :warning: `Attention aux conflits !`
 
 ## Command Line
 
-
+Plusieurs écoles s'affrontent quand à l'utilisation de git dans de bonnes conditions. Dans notre cas, nous allons nous baser les commandes `fetch` et `rebase` qui permettent de garder un certain contrôle sur l'historique et la gestion des conflits.
 
 ## SourceTree
 
@@ -53,3 +56,9 @@ Ce sont les 3 boutons principaux de SourceTree !
 ### Présentation
 
 ### Utilisation
+
+# Sources
+
+* https://git-scm.com/docs/
+* http://www.journaldunet.com/web-tech/developpement/1202965-quelle-est-la-difference-entre-git-pull-et-git-fetch/
+* https://git-scm.com/book/fr/v2/Les-branches-avec-Git-Rebaser-Rebasing
