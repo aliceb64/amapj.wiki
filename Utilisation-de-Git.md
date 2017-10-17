@@ -35,19 +35,27 @@ L'outil git est un outil extrêmement puissant offrant des utilisations variées
 
 Nous commençons par cloner un dépôt distant :
 
-> git clone _[lien du dépôt]_
+```sh
+$ git clone [lien du dépôt]
+```
 
 Maintenant nous souhaitons commencer à travailler sur une fonctionnalité. Pour ce faire, nous allons créer une branche afin de ne pas polluer les branches sur lesquelles d'autres personnes peuvent travailler :
 
-> git checkout -b _[nom de la branche]_
+```sh
+$ git checkout -b [nom de la branche]
+```
 
 Dans le cadre de cette fonctionnalité, nous modifions des fichiers et en ajoutons. Afin de sauvegarder ces changements, nous indiquons que nous avons ajouté des fichiers :
 
-> git add _[* ou /chemin/vers/le/fichier]_
+```sh
+$ git add [* ou /chemin/vers/le/fichier]
+```
 
 Puis nous "sauvegardons" ces changements en y ajoutant une brève description :
 
-> git commit -m "_[Description de la/des modifications.]_"
+```sh
+$ git commit -m "[Description de la/des modifications.]"
+```
 
 > :question: Mais il n'y a aucun changement(s) sur le dépôt distant, c'est normal ?
 
@@ -55,7 +63,9 @@ Tout à fait. Afin de pouvoir visualiser les changements sur le serveur, il faut
 
 > :warning: Avant d'envoyer les données sur le dépôt, il faut vérifier que nous sommes bien à jour avec le dépôt distant. Pour ce faire, il faut récupérer l'historique du dépôt distant avec cette commande :
 
-> git fetch -a
+```sh
+$ git fetch -a
+```
 
 Cette commande peut aboutir à deux résultats différents :
 * soit des changements ont eu lieu sur le dépôt ;
@@ -63,11 +73,15 @@ Cette commande peut aboutir à deux résultats différents :
 
 Dans le premier cas, si des changements ont eu lieu sur votre branche, remettez vous à jour à l'aide de la commande suivante (:warning: Attention aux conflits !) :
 
-> git rebase origin/_[nom de votre branche]_
+```sh
+$ git rebase origin/[nom de votre branche]
+```
 
-Sinon, vous pouvez envoyer vos changements.
+Dans les autres cas, vous pouvez envoyer vos changements.
 
-> git push
+```sh
+$ git push
+```
 
 > :warning: Cette commande envoie seulement les changements que vous avez effectué sur la branche courante. (Vérifiez bien sur quelle branche vous vous trouvez avant de la lancer !)
 
