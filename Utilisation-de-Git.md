@@ -87,7 +87,63 @@ $ git push
 
 ### Seconde étape : Préparer une merge request
 
-Après un travail acharné, nous considérons que notre features est parfaite. Ainsi, nous voulons la réintégrer avec le projet principal.
+Après un travail acharné, nous considérons que notre features est parfaite. Ainsi, nous voulons la réintégrer avec le projet principal. Nous avons beaucoup travailer et du temps est passé entre notre début de travail et le moment actuel. Nous allons donc récupérer les changements fait sur le dépôt dans un premier temps :
+
+```sh
+$ git fetch -a
+```
+
+Des changements ont pu avoir eu lieu sur le dépôt et nottament sur la branche sur laquelle nous souhaitons y placer notre travail. Nous allons donc mettre à jour notre branche vis-à-vis de celle que nous souhaitons :
+
+```sh
+$ git rebase origin/[branche avec laquelle nous souhaitons fusionner]
+```
+
+A ce stade, nous sommes presque prêt à effectuer une fusion des deux branches. Or notre branche de travail n'est pas propre est comporte 52 commits qui ne servaient qu'à nous. Nous ne voulons donc pas les voir sur la branche sur laquelle nous allons nous fusionner. Un petit nettoyage s'impose ! Nous allons faire en sorte de n'avoir plus qu'un commit qui inclus tous nos changements.
+
+```sh
+$ git rebase -i HEAD~52
+```
+
+Un éditeur de texte s'ouvre alors affichant un fichier de ce type :
+
+```
+pick f7f3f6d Travail 1
+pick 310154e Travail 2
+pick a5f4a0d Travail 3
+
+# Rebase 710f0f8..a5f4a0d onto 710f0f8
+#
+# Commands:
+#  p, pick = use commit
+#  e, edit = use commit, but stop for amending
+#  s, squash = use commit, but meld into previous commit
+#
+# If you remove a line here THAT COMMIT WILL BE LOST.
+# However, if you remove everything, the rebase will be aborted.
+#
+```
+
+Ce fichier liste tout vos commits. Pour tous les fusionner en un seul, il faut le modifier comme suit :
+
+```
+pick f7f3f6d changed my name a bit
+s 310154e updated README formatting and added blame
+s a5f4a0d added cat-file
+
+# Rebase 710f0f8..a5f4a0d onto 710f0f8
+#
+# Commands:
+#  p, pick = use commit
+#  e, edit = use commit, but stop for amending
+#  s, squash = use commit, but meld into previous commit
+#
+# If you remove a line here THAT COMMIT WILL BE LOST.
+# However, if you remove everything, the rebase will be aborted.
+#
+```
+
+En validant vos changements, vous aurez un autre fichier résumant tous vos commits. Vous pouvez le modifier en précisant le travail que vous avez effectuer. :warning: Il est déconseillé de laisser le fichier de base et de le modifier pour n'avoir plus qu'un message résumant tout votre travail. (ou le nom/numéro de votre ticket).
 
 ## SourceTree
 
@@ -121,3 +177,4 @@ Ce sont les 3 boutons principaux de SourceTree !
 * [Quelle est la différence entre git pull et git fetch](http://www.journaldunet.com/web-tech/developpement/1202965-quelle-est-la-difference-entre-git-pull-et-git-fetch/).
 * [Les branches avec git rebaser rebasing](https://git-scm.com/book/fr/v2/Les-branches-avec-Git-Rebaser-Rebasing).
 * [Bien utiliser git merge et git rebase](https://delicious-insights.com/fr/articles/bien-utiliser-git-merge-et-rebase/).
+* [Réécrire l'historique git](https://git-scm.com/book/fr/v1/Utilitaires-Git-Réécrire-l-historique).
